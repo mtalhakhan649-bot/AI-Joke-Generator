@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Joke Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+
+    <h1>😂 AI Joke Generator😂</h1>
+
+    <p class="subtitle">
+        Generate funny jokes using an LSTM Neural Network
+    </p>
+
+    <form method="POST" id="jokeForm">
+
+        <input
+            type="text"
+            name="user_input"
+            placeholder="Enter your prompt..."
+            required>
+
+        <button type="submit">
+             Generate Joke🎰
+        </button>
+
+    </form>
+
+    <div id="loading">
+
+        <div class="spinner"></div>
+
+        <p>Generating your joke...</p>
+
+    </div>
+
+    {% if generated_text %}
+
+    <div class="result">
+
+        <h2>Generated Joke</h2>
+
+        <p>{{ generated_text }}</p>
+
+        <a href="/">
+            <button class="again">
+                🔄 Generate Another Joke
+            </button>
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<footer>
+
+model can make mistake Made with using Flask + TensorFlow + LSTM
+
+</footer>
+
+<script>
+
+const form=document.getElementById("jokeForm");
+
+const loading=document.getElementById("loading");
+
+loading.style.display="none";
+
+form.addEventListener("submit",function(){
+
+loading.style.display="block";
+
+});
+
+</script>
+
+</body>
+
+</html>
