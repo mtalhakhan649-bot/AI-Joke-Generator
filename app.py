@@ -14,7 +14,6 @@ app = Flask(__name__)
 # Load Trained Model
 model = load_model("best_lstm_joke_model.keras")
 
-
 # Load Tokenizer
 with open("tokenizer.pkl", "rb") as f:
     tokenizer = pickle.load(f)
@@ -24,7 +23,6 @@ index_to_word = {
     index: word
     for word, index in tokenizer.word_index.items()
 }
-
 
 # Maximum Sequence Length
 # Use the same value used during training
